@@ -56,4 +56,17 @@ The 'run_env.py' documentation goes into detail, covering the various arguments 
 
 This will run a sequence of episodes, outputting the positions and actions of all platforms in the environment. If the run ends without any error messages then the environment runs correctly.
 
+## Training an agent
 
+The main feature of MAST is the ability to train RL agents, using the Stone Soup framework as the environment. In order to process the output of each step of the environment, our observations, reward, metric information, and termination state are passed to the gymnasium environment and are used for training RL agents, generating and applying actions from the agent action space. With each iteration, the observations and rewards of each action are used for learning.
+
+Once you have a functioning environment, you can use the the `train.py` script to start training your agent. This script will iteratively train the agent in batches of episodes, generating checkpoints every few iterations. These checkpoints both save the current state of the agent, meaning that they can continue to be trained after training is stopped, and is also stored in a folder containing the metric data history for the entre training process. This metric data can be viewed using tensorboard, and provides insight into the success of the training session. Training from the training script will continue until an error is faced or if the user cancels training with `Ctrl + C` in console. To start training an agent with default settings, use the following command in console:
+
+`python ReinforcementLearning/scripts/train.py`
+
+You will usually want to train an agent for several hours or days in order to produce high performing one. You can find more details on how to use the `train.py` script in corresponding wiki page of the same name.
+
+
+
+## Evaluating a trained agent
+## Restoring a training session
