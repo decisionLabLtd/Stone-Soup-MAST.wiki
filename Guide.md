@@ -66,7 +66,22 @@ Once you have a functioning environment, you can use the the `train.py` script t
 
 You will usually want to train an agent for several hours or days in order to produce high performing one. You can find more details on how to use the `train.py` script in corresponding wiki page of the same name.
 
-
+[insert tensorboard command and example output here]
 
 ## Evaluating a trained agent
+
+Once you have a trained agent, with a checkpoint that has the most learning experience, you will want to test it out to see how it acts within the environment. To do this, you can use the `eval.py` script, which will take the checkpoint path of the trained agent and run it in a few scenario iterations, with outputs visible to the user. This particularly useful when combined with rendering to view the agent acting in real-time, showing exactly what kind of behaviour it has. You can run the evaluation script with the following command:
+
+`python ReinforcementLearning/scripts/eval.py <trained-agent-path>`
+
+Where `<trained-agent-path>` is the path to the trained agent. This will run a few episodes to demonstrate the agent.
+
+
 ## Restoring a training session
+
+Sometimes when training an agent, training may stop before the agent has reached a suitable state, either through an error or an early 'Ctrl+C' cancelled training session. To avoid having to train agents from the beginning each time, we can use checkpoints to save their trained state. With these saved states of training, we can use a restore script to continue training from the point the checkpoint was made, meaning that the agent can continue to improve without having to start over. To continue running an existing checkpoint, you can run the `restore_training.py` script with the following command:
+
+`python ReinforcementLearning/scripts/restore_training.py <path-to-checkpoint>`
+
+Where `<path-to-checkpoint>` is the path to the partially trained agent checkpoint.
+
