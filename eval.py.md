@@ -18,7 +18,7 @@ The following is an example of an output from the `eval.py` script. It shows the
 `############# NEXT EPISODE ##############`
 
 ## Code to Run
-The following is a command for running the `eval.py` script with the assumption that the specified checkpoint path exists and contains all required checkpoint data running the trained agent.
+The following is a command for running the `eval.py` script with the assumption that the specified checkpoint path exists and contains all required checkpoint data for running the trained agent.
 
 `python ReinforcementLearning/scripts/ eval.py --chkp PPO_StoneSoupEnv-v1__06.27.2024_00.30.45/PPO_StoneSoupEnv-v1_8166c9e5_0_2024-06-27_09-14-37/checkpoint_000565`
 
